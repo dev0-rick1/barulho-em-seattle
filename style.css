@@ -1,0 +1,463 @@
+/* CORES: cada gênero muda o papel do panfleto e a letra da banda */
+:root {
+  --papel: #ff9ec4;
+  --tinta: #141414;
+  --asfalto: #232426;
+  --letra: "Rubik Dirt", sans-serif;
+}
+
+[data-genero="grunge"] { --papel: #a9c46c; --letra: "Rubik Dirt", sans-serif; }
+[data-genero="metal"] { --papel: #ff6a55; --letra: "Metal Mania", serif; }
+[data-genero="rock"] { --papel: #ffb938; --letra: "Bowlby One", sans-serif; }
+[data-genero="pospunk"] { --papel: #c9ced4; --letra: "Unica One", sans-serif; }
+[data-genero="britpop"] { --papel: #7cc4f2; --letra: "Righteous", sans-serif; }
+[data-genero="numetal"] { --papel: #ff8f3f; --letra: "Rubik Glitch", sans-serif; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--asfalto);
+  color: var(--tinta);
+  font: 1.125rem/1.5 "Courier Prime", monospace;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--tinta);
+}
+
+h1:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.guardados {
+  position: absolute;
+}
+
+svg {
+  fill: var(--tinta);
+}
+
+.claro {
+  fill: var(--papel);
+}
+
+.risco {
+  fill: none;
+  stroke: var(--papel);
+}
+
+/* ABERTURA */
+body:has(.abertura:not([hidden])) {
+  background: var(--papel);
+}
+
+.abertura {
+  min-height: 100vh;
+  background: var(--papel);
+}
+
+.cartaz {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  position: relative;
+  max-width: 72rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.chamada {
+  justify-self: start;
+  padding: 0.35rem 0.75rem;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+}
+
+.abertura h1 {
+  max-width: 8ch;
+  font: 400 clamp(3.5rem, 13vw, 10rem)/0.88 "Rubik Dirt", sans-serif;
+}
+
+.resumo {
+  max-width: 34rem;
+}
+
+form {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.35rem 0 0.9rem;
+}
+
+.linha input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 3px solid var(--tinta);
+  border-radius: 0;
+  background: #fff;
+}
+
+.linha button {
+  padding: 0.7rem 1rem;
+  border: 3px solid var(--tinta);
+  background: transparent;
+  font-weight: 700;
+}
+
+.linha .principal,
+.linha button:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.van-da-abertura {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0;
+  width: min(34vw, 25rem);
+  aspect-ratio: 1;
+}
+
+/* PANFLETO */
+.jogo {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) 16rem;
+  justify-content: center;
+  align-items: start;
+  gap: 3rem;
+  padding: 2.5rem 1.5rem;
+}
+
+.panfleto {
+  position: relative;
+  padding: 2rem 2.25rem 0;
+  background: var(--papel);
+}
+
+/* Grampos que prendem o panfleto */
+.panfleto::before,
+.panfleto::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  width: 1.75rem;
+  height: 0.25rem;
+  background: #eceff1;
+  box-shadow: 0 1px 2px #000a;
+}
+
+.panfleto::before {
+  left: 1rem;
+  rotate: -12deg;
+}
+
+.panfleto::after {
+  right: 1rem;
+  rotate: 8deg;
+}
+
+.panfleto header {
+  padding-bottom: 0.75rem;
+  border-bottom: 4px solid var(--tinta);
+}
+
+.logo {
+  font: 400 clamp(2rem, 6vw, 3.75rem)/1 var(--letra);
+  overflow-wrap: anywhere;
+}
+
+.subtitulo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+#botao-som {
+  padding: 0.3rem 0.7rem;
+  border: 3px solid var(--tinta);
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#botao-som:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.genero {
+  min-height: 1.5em;
+  font-weight: 700;
+}
+
+.cena {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1.25rem 0;
+}
+
+.quando {
+  font-size: 1rem;
+}
+
+.cena h1 {
+  font: 700 clamp(1.6rem, 4vw, 2.25rem)/1.1 "Courier Prime", monospace;
+}
+
+.figura {
+  flex: none;
+  width: 8rem;
+  height: 8rem;
+}
+
+.texto {
+  max-width: 38rem;
+}
+
+.texto p + p {
+  margin-top: 0.8rem;
+}
+
+.mudancas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  list-style: none;
+  font-weight: 700;
+}
+
+.mudancas li {
+  padding: 0.2rem 0.6rem;
+  border: 3px solid var(--tinta);
+}
+
+.mudancas .ganhou {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+/* As escolhas são as tiras de destacar do panfleto */
+.escolhas {
+  margin: 1.75rem -2.25rem 0;
+}
+
+.escolhas button {
+  display: block;
+  width: 100%;
+  padding: 1rem 2.25rem;
+  border: 0;
+  border-top: 3px dashed var(--tinta);
+  background: transparent;
+  font-weight: 700;
+  text-align: left;
+  transform-origin: left top;
+  transition: rotate 0.15s;
+}
+
+.escolhas button:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
+  rotate: 0.8deg;
+}
+
+.escolhas button:focus-visible {
+  outline-offset: -6px;
+  box-shadow: none;
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.escolhas small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.escolhas button:disabled {
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.escolhas button:disabled small {
+  display: inline-block;
+  margin-top: 0.25rem;
+  text-decoration: none;
+}
+
+.resultado .figura {
+  rotate: 10deg;
+}
+
+.deu-errado .figura {
+  rotate: 180deg;
+}
+
+.final .quando {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.vitoria .figura {
+  animation: pular 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pular {
+  to { translate: 0 -0.75rem; }
+}
+
+/* PAINEL */
+.painel {
+  position: sticky;
+  top: 2.5rem;
+  color: #fff;
+}
+
+.grana {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.painel dl {
+  margin: 1.25rem 0;
+}
+
+.painel dl > div + div {
+  margin-top: 0.75rem;
+}
+
+.painel dd {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.barra {
+  flex: 1;
+  height: 0.9rem;
+  background: linear-gradient(var(--papel) 0 0) left / calc(var(--nivel, 0) * 100%) 100% no-repeat, #45474b;
+  transition: background-size 0.4s;
+}
+
+.integrantes {
+  list-style: none;
+}
+
+.integrantes li {
+  padding: 0.75rem 0;
+  border-top: 1px solid #5c5f64;
+}
+
+.papel {
+  margin-left: 0.5rem;
+  color: #c3c6cb;
+}
+
+.humor {
+  display: block;
+}
+
+.irritado .humor {
+  color: #ffb3a7;
+  font-weight: 700;
+}
+
+/* CELULAR */
+@media (max-width: 58rem) {
+  .jogo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+
+  .painel {
+    position: static;
+    padding: 1.5rem;
+  }
+
+  .panfleto {
+    padding: 1.75rem 1.25rem 0;
+  }
+
+  .escolhas {
+    margin-inline: -1.25rem;
+  }
+
+  .escolhas button {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .cartaz {
+    align-content: start;
+    padding: 1.5rem 1.25rem 11rem;
+  }
+
+  .van-da-abertura {
+    width: 11rem;
+  }
+
+  .figura {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

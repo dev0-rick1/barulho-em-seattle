@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barulho em Seattle | Jogo de texto</title>
+  <meta name="description" content="Monte uma banda em Seattle, em 1989, e tente chegar ao primeiro disco. Um jogo de escolhas com vários finais.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Barulho em Seattle | Jogo de texto">
+  <meta property="og:description" content="Monte uma banda em Seattle, em 1989, e tente chegar ao primeiro disco. Um jogo de escolhas com vários finais.">
+  <meta property="og:url" content="https://dev0-rick1.github.io/barulho-em-seattle/">
+  <meta property="og:image" content="https://dev0-rick1.github.io/barulho-em-seattle/previa.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Metal+Mania&family=Righteous&family=Rubik+Dirt&family=Rubik+Glitch&family=Unica+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- DESENHOS -->
+  <svg width="0" height="0" class="guardados" aria-hidden="true">
+    <symbol id="fig-amplificador" viewBox="0 0 120 120">
+      <path d="M14 16h92v92H14zM45 16V6h30v10h-6v-4H51v4z"/>
+      <path class="claro" d="M22 38h76v62H22z"/>
+      <circle cx="60" cy="69" r="26"/><circle class="claro" cx="60" cy="69" r="17"/><circle cx="60" cy="69" r="7"/>
+      <g class="claro"><circle cx="30" cy="27" r="4"/><circle cx="43" cy="27" r="4"/><circle cx="56" cy="27" r="4"/><path d="M82 23h14v8H82z"/></g>
+    </symbol>
+    <symbol id="fig-bateria" viewBox="0 0 120 120">
+      <circle cx="60" cy="78" r="32"/><circle class="claro" cx="60" cy="78" r="24"/><circle cx="60" cy="78" r="8"/>
+      <path d="M26 34h30v20H26zM64 34h30v20H64zM4 24l32-8 1 4-32 8zM84 16l32 8-1 4-32-8zM17 26h4v82h-4zM99 26h4v82h-4zM8 106h22v4H8zM90 106h22v4H90z"/>
+    </symbol>
+    <symbol id="fig-guitarra" viewBox="0 0 120 120">
+      <path d="M100 6l14 14-12 8-34 36c12 12 6 22-4 24-8 2-8 8-12 16-6 12-22 14-34 2S4 78 16 72c8-4 14-4 16-12 2-10 12-16 24-4l36-34z"/>
+      <circle class="claro" cx="47" cy="73" r="9"/><path class="claro" d="M22 88l10 10-4 4-10-10z"/>
+    </symbol>
+    <symbol id="fig-microfone" viewBox="0 0 120 120">
+      <path d="M72 10a26 26 0 0 1 38 36L92 64 56 28zM51 33l36 36-60 46-22-22z"/>
+      <path class="claro" d="M76 18l26 26-3 3-26-26zM86 11l23 23-3 3-23-23zM54 60l6 6-10 9-5-5z"/>
+    </symbol>
+    <symbol id="fig-camarao" viewBox="0 0 120 120">
+      <path d="M96 40C90 16 58 12 36 28 10 46 10 84 36 100l-6 14 18-6 14 8-2-18C38 90 36 64 54 56c10-4 20 0 24 6 12 4 20-8 18-22z"/>
+      <path d="M88 24C94 8 104 6 116 8v4c-10-2-18 2-24 16zM92 32c8-8 16-8 24-4l-2 4c-8-4-14-2-20 4z"/>
+      <circle class="claro" cx="82" cy="38" r="5"/>
+      <path class="claro" d="M44 30l12 24-4 2-12-24zM24 48l20 16-3 3-20-16zM17 72h22v4H17z"/>
+    </symbol>
+    <symbol id="fig-lampada" viewBox="0 0 120 120">
+      <path d="M60 6c-24 0-38 18-38 36 0 20 18 26 20 42h36c2-16 20-22 20-42C98 24 84 6 60 6zM43 88h34v8H43zM45 99h30v8H45zM51 110h18v6H51z"/>
+      <path class="claro" d="M48 80l-6-32 10 8 8-10 8 10 10-8-6 32h-5l4-22-6 4-5-7-5 7-6-4 4 22z"/>
+    </symbol>
+    <symbol id="fig-van" viewBox="0 0 120 120">
+      <path d="M6 40q0-10 10-10h70q8 0 12 8l12 24q4 6 4 12v18H6z"/>
+      <path class="claro" d="M14 40h22v20H14zM42 40h22v20H42zM70 40h16q4 0 6 4l8 16H70zM6 68h106v4H6z"/>
+      <circle cx="32" cy="92" r="14"/><circle cx="90" cy="92" r="14"/><circle class="claro" cx="32" cy="92" r="6"/><circle class="claro" cx="90" cy="92" r="6"/>
+      <path d="M22 26c-10-8-12-12-10-17 2-4 8-4 10 1 2-5 8-5 10-1 2 5 0 9-10 17z"/>
+    </symbol>
+    <symbol id="fig-disco" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="54"/>
+      <g class="risco"><circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="30"/></g>
+      <circle class="claro" cx="60" cy="60" r="19"/><circle cx="60" cy="60" r="4"/>
+    </symbol>
+  </svg>
+
+  <!-- ABERTURA -->
+  <main class="abertura" id="abertura">
+    <div class="cartaz">
+      <p class="chamada">Procura-se guitarrista para liderar banda ruim</p>
+      <h1>Barulho em Seattle</h1>
+      <p class="resumo">É 1989 e você quer uma banda. Escolha o som, segure o baterista, sobreviva à turnê e tente lançar um disco. Cada escolha muda a história, e quase todas dão problema.</p>
+      <form id="formulario">
+        <label for="banda">Nome da banda</label>
+        <div class="linha">
+          <input id="banda" maxlength="28" autocomplete="off" placeholder="Wet Sock">
+          <button type="button" id="sortear">Sortear nome</button>
+        </div>
+        <div class="linha">
+          <button class="principal" type="submit">Montar a banda</button>
+          <button type="button" id="continuar" hidden></button>
+        </div>
+        <p id="finais-vistos"></p>
+      </form>
+      <svg class="van-da-abertura" aria-hidden="true"><use href="#fig-van"/></svg>
+    </div>
+  </main>
+
+  <!-- JOGO -->
+  <main class="jogo" id="jogo" hidden>
+    <article class="panfleto" id="panfleto">
+      <header>
+        <p class="logo" id="logo"></p>
+        <div class="subtitulo">
+          <p class="genero" id="genero"></p>
+          <button type="button" id="botao-som"></button>
+        </div>
+      </header>
+      <div class="cena">
+        <div>
+          <p class="quando" id="quando"></p>
+          <h1 id="titulo" tabindex="-1"></h1>
+        </div>
+        <svg class="figura" aria-hidden="true"><use id="figura-uso" href="#fig-disco"/></svg>
+      </div>
+      <div class="texto" id="texto"></div>
+      <ul class="mudancas" id="mudancas"></ul>
+      <div class="escolhas" id="escolhas"></div>
+    </article>
+
+    <aside class="painel" aria-label="Situação da banda">
+      <p class="grana" id="grana"></p>
+      <dl>
+        <div><dt>Som</dt><dd><span class="barra" id="som"></span><span id="som-numero"></span></dd></div>
+        <div><dt>Fama</dt><dd><span class="barra" id="fama"></span><span id="fama-numero"></span></dd></div>
+      </dl>
+      <ul class="integrantes" id="integrantes"></ul>
+    </aside>
+  </main>
+
+  <script src="historia.js"></script>
+  <script src="musica.js"></script>
+  <script src="jogo.js"></script>
+</body>
+</html>
